@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 25% 95%;
+    --foreground: 20 10% 15%;
+    --card: 30 20% 97%;
+    --card-foreground: 20 10% 15%;
+    --popover: 30 20% 97%;
+    --popover-foreground: 20 10% 15%;
+    --primary: 8 72% 35%;
+    --primary-foreground: 30 25% 95%;
+    --secondary: 30 15% 92%;
+    --secondary-foreground: 20 10% 15%;
+    --muted: 30 10% 90%;
+    --muted-foreground: 20 5% 45%;
+    --accent: 8 72% 35%;
+    --accent-foreground: 30 25% 95%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 15% 85%;
+    --input: 30 15% 85%;
+    --ring: 8 72% 35%;
+    --radius: 0.25rem;
+
+    --museum-cream: 30 25% 95%;
+    --museum-dark: 20 10% 12%;
+    --museum-red: 8 85% 48%;
+    --museum-red-light: 8 85% 55%;
+    --museum-gold: 40 60% 50%;
+    --museum-grey: 0 0% 55%;
+    --museum-label: 8 72% 35%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-accent: 'Cormorant Garamond', serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-accent {
+    font-family: var(--font-accent);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .museum-canvas {
+    @apply bg-card relative mx-auto;
+    max-width: 1200px;
+    min-height: 100vh;
+  }
+  .museum-label {
+    @apply uppercase tracking-[0.2em] text-xs font-medium;
+    color: hsl(var(--museum-red));
+  }
+  .font-ogg-italic {
+    font-family: 'Ogg Italic', 'Ogg', var(--font-accent);
+    font-style: italic;
+  }
+  .museum-heading {
+    font-family: 'Ogg Display', 'Ogg', var(--font-display);
+    color: hsl(var(--museum-red));
+    line-height: 0.95;
+    font-weight: 400;
+  }
+  .museum-heading-dark {
+    font-family: 'Ogg Display', 'Ogg', var(--font-display);
+    color: hsl(var(--foreground));
+    line-height: 1.1;
+    font-weight: 400;
+  }
+  .museum-body {
+    font-family: var(--font-accent);
+    @apply text-muted-foreground leading-relaxed;
+  }
+  .museum-body-italic {
+    font-family: var(--font-accent);
+    @apply text-foreground italic leading-relaxed;
+  }
+  .ticket-btn {
+    @apply inline-flex items-center gap-2 px-5 py-3 text-xs uppercase tracking-[0.15em] font-medium transition-all duration-300;
+    background: hsl(var(--museum-dark));
+    color: hsl(var(--museum-cream));
+  }
+  .ticket-btn:hover {
+    background: hsl(var(--museum-red));
+  }
+  .cta-btn {
+    @apply inline-flex items-center justify-center px-8 py-4 text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300;
+    background: hsl(var(--museum-red));
+    color: hsl(var(--museum-cream));
+  }
+  .cta-btn:hover {
+    background: hsl(var(--museum-red-light));
+  }
+  .nav-link {
+    @apply text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-300;
+    color: hsl(var(--muted-foreground));
+  }
+  .nav-link:hover, .nav-link.active {
+    color: hsl(var(--museum-red));
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: hsl(var(--museum-red) / 0.15);
+  color: hsl(var(--museum-red));
+}
